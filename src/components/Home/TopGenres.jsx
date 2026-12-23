@@ -10,7 +10,7 @@ export function TopGenres() {
     useEffect(() => {
         async function fetchTopArtists() {
             const response = await getTopArtists(timeRange, '50')
-            getCountGenres(response)
+            getCountGenres(response ?? [])
         }
 
         fetchTopArtists(timeRange)

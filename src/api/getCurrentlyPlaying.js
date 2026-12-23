@@ -18,6 +18,9 @@ const formatCurrentlyPlaying = (song) => {
     }
     
     const track = song.item;
+    if (!track || !track.album) {
+        return null;
+    }
     const { id, name, artists, album, duration_ms } = track;
     const { images } = album;
     const image = images[1]?.url || images[0]?.url;

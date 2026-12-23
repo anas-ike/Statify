@@ -18,7 +18,7 @@ export function Header() {
                     src={currentUser ? currentUser.image : ''}
                     className='w-16 h-auto aspect-square'
                 />
-                <LinkButton href={currentUser.url} />
+                <LinkButton href={currentUser?.url} />
             </CardHeader>
             <CardBody className='col-span-full sm:col-span-11 items-start py-1'>
                 <span className='text-3xl sm:text-5xl font-bold place-items-center line-clamp-2'>
@@ -35,10 +35,10 @@ export function Header() {
                 <Chip
                     variant='flat'
                     startContent={<FontAwesomeIcon icon={faCircle} />}
-                    color={currentUser.product === 'free' ? 'success' : 'warning'}
+                    color={currentUser?.product === 'free' ? 'success' : 'warning'}
                     className='text-xs sm:text-base font-medium capitalize pl-2'
                 >
-                    {currentUser.product}
+                    {currentUser?.product || 'Spotify'}
                 </Chip>
                 <span className='text-foreground-500 text-base sm:text-xl font-medium'>
                     Here are your stats

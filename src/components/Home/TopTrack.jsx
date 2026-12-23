@@ -13,7 +13,7 @@ export function TopTrack() {
     useEffect(() => {
         async function fetchTopTrack() {
             const response = await getTopTracks(timeRange, '1')
-            setTopTrack(response[0])
+            setTopTrack(response?.[0] ?? [])
         }
 
         fetchTopTrack()

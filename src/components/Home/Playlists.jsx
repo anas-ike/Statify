@@ -13,7 +13,7 @@ export function Playlists() {
     useEffect(() => {
         async function fetchPlaylists() {
             const response = await getUserPlaylists()
-            setPlaylists(response)
+            setPlaylists(response ?? [])
         }
 
         fetchPlaylists()

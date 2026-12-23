@@ -17,7 +17,7 @@ export function TopArtists() {
     useEffect(() => {
         async function fetchTopArtists() {
             const response = await getTopArtists(timeRange, limit)
-            setTopArtists(response)
+            setTopArtists(response ?? [])
         }
 
         fetchTopArtists(limit)

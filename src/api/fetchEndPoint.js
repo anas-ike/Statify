@@ -5,11 +5,11 @@ const fetchEndPoint = async (accessToken, endPoint) => {
         },
     });
 
-    if (response.status === 204 || response.status > 400) {
+    if (response.status === 204 || response.status >= 400) {
         return null;
     }
 
-    const data = response.json();
+    const data = await response.json();
     return data;
 };
 

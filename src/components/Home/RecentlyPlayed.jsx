@@ -12,7 +12,7 @@ export function RecentlyPlayed() {
             const response = await getRecentlyPlayed()
 
             if (response !== null) {
-                setRecentlyPlayed(response[0])
+                setRecentlyPlayed(response[0] ?? [])
             }
 
             setTimeout(pollRecentlyPlayed, 10000)

@@ -17,7 +17,7 @@ export function TopTracks() {
     useEffect(() => {
         async function fetchTopTracks() {
             const response = await getTopTracks(timeRange, limit)
-            setTopTracks(response)
+            setTopTracks(response ?? [])
         }
 
         fetchTopTracks(limit)
