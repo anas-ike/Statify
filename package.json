@@ -1,8 +1,8 @@
 {
-  "name": "mewstify",
+  "name": "statify",
   "private": true,
   "version": "2.0.0",
-  "description": "Explore Your Spotify Stats and Uncover Your Music Insights",
+  "description": "Statify \u2014 explore your Spotify stats and uncover your music insights",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,17 +12,17 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lrmn7/mewstify.git"
+    "url": "git+https://github.com/anas-ike/Statify.git"
   },
   "keywords": [
     "spotify-stats"
   ],
-  "author": "lrmn7",
+  "author": "Lights.out.#0 (Statify), based on mewstify by lrmn7",
   "license": "AGPL-3.0-or-later",
   "bugs": {
-    "url": "https://github.com/lrmn7/mewstify/issues"
+    "url": "https://github.com/anas-ike/Statify/issues"
   },
-  "homepage": "https://github.com/lrmn7/mewstify#readme",
+  "homepage": "https://anas-ike.github.io/Statify/",
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.4.2",
     "@fortawesome/free-brands-svg-icons": "^6.4.2",

@@ -119,7 +119,7 @@ async function getAccessToken() {
         const token = await getToken(code);
         CURRENT_TOKEN.save(token);
 
-        window.location.href = '/home';
+        window.location.href = import.meta.env.BASE_URL + 'home';
     }
 }
 

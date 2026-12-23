@@ -11,7 +11,7 @@ import { TimeRangeProvider } from './context/timeRange.jsx'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <NextUIProvider>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <CurrentUserProvider>
         <TimeRangeProvider>
           <App />

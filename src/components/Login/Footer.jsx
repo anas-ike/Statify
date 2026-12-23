@@ -21,12 +21,12 @@ export function Footer() {
             </div>
             <div className='text-center mt-8'>
                 <p className='text-sm sm:text-l text-foreground-400'>
-                All copyrighted content (i.e. album artwork) on <span className='text-guppie-green'>Mewstify</span> are owned by their respective owners. Data is provided by Spotify AB. <span className='text-guppie-green'>Mewstify</span> is in no way affiliated with Spotify AB.
+                All copyrighted content (i.e. album artwork) on <span className='text-guppie-green'>Statify</span> are owned by their respective owners. Data is provided by Spotify AB. <span className='text-guppie-green'>Statify</span> is in no way affiliated with Spotify AB.
                 </p>
             </div>
             <div className='text-center mt-4'>
                 <p className='text-l sm:text-l text-foreground-500'>
-                &copy; {new Date().getFullYear()} Made with ♥ in Bogor <br />
+                &copy; {new Date().getFullYear()} Statify by Lights.out.#0 <br /> Based on <a className='text-guppie-green' href='https://github.com/lrmn7/mewstify' target='_blank' rel='noreferrer'>mewstify</a> by lrmn7
                 </p>
             </div>
         </section>

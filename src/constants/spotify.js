@@ -1,6 +1,7 @@
 const MODE = import.meta.env.MODE;
 const DEV_URL = 'http://localhost:5173/';
-const PROD_URL = 'https://mewstify.vercel.app/';
+// Works on both hosts: https://anas-ike.github.io/Statify/ and https://statify-xi.vercel.app/
+const PROD_URL = window.location.origin + import.meta.env.BASE_URL;
 
 const SCOPES = [
     'user-read-email',

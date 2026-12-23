@@ -1,49 +1,43 @@
-<p align="center"><img src="https://raw.githubusercontent.com/lrmn7/mewstify/main/images/preview.png" ></p>
-<h3 align="center">Explore Your Spotify Stats and Uncover Your Music Insights</h3>
+# Statify
 
-## ✨ Features
+Explore your Spotify stats and uncover your music insights.
 
-**Top Stats**
+**Live:** https://anas-ike.github.io/Statify/
 
-- View details for your top:
-  - Artists
-  - Tracks
-  - Recently Played
-  - Currently Playing
-- Get data broken down for:
-  - Last 4 Weeks
-  - Last 6 Months
-  - All Time
+## Features
 
-**Playlist**
+- Top artists, tracks, recently played and currently playing
+- Stats for the last 4 weeks, last 6 months and all time
+- Browse your playlists and export similar tracks as a new playlist
+- Track details with audio features and related tracks
+- Artist genres, popularity, top tracks and similar artists
 
-- Browse the playlists you follow or created.
-- Get similar tracks for a given playlist.
-- Export similar playlist to your Spotify account.
+## Setup
 
-**Track**
+1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
+2. Add this exact Redirect URI to the app:
 
-- View track details including musical and audio features.
-- Discover related tracks.
+   ```
+   https://anas-ike.github.io/Statify/
+   ```
 
-**Artist**
+   For local development also add `http://localhost:5173/`.
+3. The Client ID is set in `.env.production`. It is public in a browser
+   app — never add the Client Secret.
+4. Push to `main`. GitHub Actions builds the site and deploys it to GitHub Pages.
 
-- View artist genres, follower count and popularity.
-- View artist's top tracks.
-- Discover similar artists.
+## Local development
 
-## :framed_picture: How it works
+```bash
+yarn install
+cp .env.example .env   # then fill in VITE_SPOTIFY_CLIENT_ID
+yarn dev
+```
 
-![Demo](https://raw.githubusercontent.com/lrmn7/mewstify/main/images/preview.gif)
+## Credit and licence
 
-*Home*
-![Home](https://raw.githubusercontent.com/lrmn7/mewstify/main/images/home.png)
+Statify is a rebranded fork of [mewstify](https://github.com/lrmn7/mewstify)
+by [lrmn7](https://github.com/lrmn7). The original licence is kept in
+[LICENSE](LICENSE); the package metadata declares `AGPL-3.0-or-later`.
 
-*Recently Tracks*
-![Top Genres](https://raw.githubusercontent.com/lrmn7/mewstify/main/images/recently_tracks.png)
-
-*Artist Details*
-![Artist Playlist](https://raw.githubusercontent.com/lrmn7/mewstify/main/images/artist_details.png)
-
-*Track Details*
-![Track Details](https://raw.githubusercontent.com/lrmn7/mewstify/main/images/track_details.png)
+Statify is not affiliated with Spotify AB. Data is provided by Spotify AB.

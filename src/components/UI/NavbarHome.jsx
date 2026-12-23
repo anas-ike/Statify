@@ -23,7 +23,7 @@ export function NavbarHome() {
 
     const signOut = () => {
         localStorage.clear()
-        window.location.pathname = '/'
+        window.location.pathname = import.meta.env.BASE_URL
     }
 
     const navbarItems = menuItems.slice(0, 3).map((item, index) => (
@@ -54,7 +54,7 @@ export function NavbarHome() {
     ))
 
     const handleNavbarBrandClick = () => {
-        history.push('/')
+        history.push(import.meta.env.BASE_URL)
     }
 
     return (
@@ -69,7 +69,7 @@ export function NavbarHome() {
                 <NavbarBrand>
                 <Link to='/home' onClick={handleNavbarBrandClick} className='flex items-center'>
                         <Logo classNames='hidden sm:flex w-8 h-8 sm:w-10 sm:h-10 mr-2' />
-                        <p className='hidden sm:flex text-2xl font-bold text-inherit'>Mewstify</p>
+                        <p className='hidden sm:flex text-2xl font-bold text-inherit'>Statify</p>
                     </Link>
                 </NavbarBrand>
             </NavbarContent>
@@ -101,11 +101,8 @@ export function NavbarHome() {
                                     <p className='text-guppie-green font-semibold'>Logged in as</p>
                                     <p className='font-semibold'>{currentUser.email}</p>
                                 </DropdownItem>
-                                <DropdownItem key='github' href='https://github.com/lrmn7/mewstify' target='_blank'>
+                                <DropdownItem key='github' href='https://github.com/anas-ike/Statify' target='_blank'>
                                     GitHub
-                                </DropdownItem>
-                                <DropdownItem key='donate' href='https://www.paypal.com/paypalme/romanromannya' target='_blank'>
-                                    Donate
                                 </DropdownItem>
                                 <DropdownItem key='logout' color='danger' startContent={<FontAwesomeIcon icon={faSignOut} />} onClick={logOut}>
                                     Log Out
