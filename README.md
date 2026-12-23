@@ -2,7 +2,7 @@
 
 Explore your Spotify stats and uncover your music insights.
 
-**Live:** https://anas-ike.github.io/Statify/
+**Live:** https://statify-xi.vercel.app/
 
 ## Features
 
@@ -18,13 +18,15 @@ Explore your Spotify stats and uncover your music insights.
 2. Add this exact Redirect URI to the app:
 
    ```
-   https://anas-ike.github.io/Statify/
+   https://statify-xi.vercel.app/
    ```
+
+   If you also deploy to GitHub Pages, add `https://anas-ike.github.io/Statify/` too.
 
    For local development also add `http://localhost:5173/`.
 3. The Client ID is set in `.env.production`. It is public in a browser
    app — never add the Client Secret.
-4. Push to `main`. GitHub Actions builds the site and deploys it to GitHub Pages.
+4. Push to `main`. Vercel builds the site and deploys it to production.
 
 ## Local development
 

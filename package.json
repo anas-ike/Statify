@@ -22,7 +22,7 @@
   "bugs": {
     "url": "https://github.com/anas-ike/Statify/issues"
   },
-  "homepage": "https://anas-ike.github.io/Statify/",
+  "homepage": "https://statify-xi.vercel.app/",
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.4.2",
     "@fortawesome/free-brands-svg-icons": "^6.4.2",
