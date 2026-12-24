@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statify · Now Playing setup</title>
+<style>body{background:#050510;color:#e8f6ff;font-family:Verdana,sans-serif;margin:0;padding:32px}main{max-width:640px;margin:auto}h1{color:#00ff9d;font-size:24px}code{background:#0a1428;padding:2px 6px;border-radius:6px;color:#00e5ff}button{background:#00ff9d;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer}li{margin:10px 0;line-height:1.5}.warn{color:#ff2ea6}</style></head>
+<body><main>
+<h1>Now Playing card setup</h1>
+<p>This page reads your own Statify login token from this browser only. Nothing is sent anywhere.</p>
+<ol>
+<li>Log in on <a href="/" style="color:#00e5ff">statify.lightsout.in</a> first (same browser).</li>
+<li>Tap the button below to copy your refresh token.</li>
+<li>In Vercel → project <b>statify</b> → Settings → Environment Variables, add <code>SPOTIFY_REFRESH_TOKEN</code> and paste the value. Production only.</li>
+<li>Redeploy the latest production deployment.</li>
+<li>Tell Muse it is done — the card goes on your GitHub profile README.</li>
+</ol>
+<p class="warn">Never paste this token in chat or commit it to GitHub. It only goes in Vercel env vars.</p>
+<button id="copy">Copy my refresh token</button>
+<p id="msg"></p>
+<script>
+document.getElementById('copy').onclick = async () => {
+  const msg = document.getElementById('msg');
+  let t = null;
+  try { t = JSON.parse(localStorage.getItem('statify_token') || 'null'); } catch (e) {}
+  if (!t || !t.refresh) { msg.textContent = 'No login found in this browser. Log in on Statify first, then come back to this page.'; return; }
+  await navigator.clipboard.writeText(t.refresh);
+  msg.textContent = 'Copied. Paste it into Vercel as SPOTIFY_REFRESH_TOKEN.';
+};
+</script>
+</main></body></html>
