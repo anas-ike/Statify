@@ -1,1 +1,1 @@
-{"rewrites":[{"destination":"/index.html","source":"/(.*)"}]}
+{"framework":"vite","installCommand":"npm install","buildCommand":"npm run build","rewrites":[{"destination":"/index.html","source":"/(.*)"}]}

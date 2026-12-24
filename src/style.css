@@ -158,3 +158,5 @@ audio { width: 100%; margin: 6px 0 10px; }
   .cover-card { flex-basis: 124px; }
   .cover-card img, .cover-blank { width: 124px; height: 124px; }
 }
+
+.error-actions { margin: 12px 0 4px; }

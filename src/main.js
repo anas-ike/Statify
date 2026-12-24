@@ -2,11 +2,13 @@ import './style.css'
 
 const CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID
 const REDIRECT_URI = window.location.origin + import.meta.env.BASE_URL
-const SCOPES = [
+const REQUIRED_SCOPES = [
   'user-read-email', 'user-read-private', 'user-read-recently-played',
   'user-read-currently-playing', 'user-top-read', 'playlist-read-private',
   'playlist-read-collaborative', 'user-library-read', 'user-follow-read',
-].join(' ')
+]
+const SCOPES = REQUIRED_SCOPES.join(' ')
+const SCOPE_VERSION = 2
 const app = document.querySelector('#app')
 const RANGES = [
   { id: 'short_term', label: '4 weeks' },
@@ -42,14 +44,27 @@ async function sha256(text) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
-async function login() {
+async function login(reconnect = false) {
   const verifier = randomString(64)
   sessionStorage.setItem('statify_verifier', verifier)
   const params = new URLSearchParams({
     client_id: CLIENT_ID, response_type: 'code', redirect_uri: REDIRECT_URI,
     scope: SCOPES, code_challenge_method: 'S256', code_challenge: await sha256(verifier),
   })
+  // Reconnecting must re-ask Spotify for consent so newly added scopes are granted.
+  if (reconnect) params.set('show_dialog', 'true')
   window.location.href = `https://accounts.spotify.com/authorize?${params}`
+}
+function reconnect() {
+  localStorage.removeItem('statify_token')
+  Object.keys(topCache).forEach((k) => delete topCache[k])
+  wrappedData = null
+  login(true)
+}
+function hasRequiredScopes(t) {
+  if (!t?.scope) return false
+  const granted = new Set(String(t.scope).split(' '))
+  return REQUIRED_SCOPES.every((scope) => granted.has(scope))
 }
 function saveToken(data) {
   let old = {}
@@ -57,6 +72,7 @@ function saveToken(data) {
   localStorage.setItem('statify_token', JSON.stringify({
     access: data.access_token, refresh: data.refresh_token || old.refresh || null,
     expires: Date.now() + (data.expires_in || 3600) * 1000,
+    scope: data.scope || old.scope || '', scopeVersion: SCOPE_VERSION,
   }))
 }
 function storedToken() { try { return JSON.parse(localStorage.getItem('statify_token')) } catch { return null } }
@@ -70,6 +86,13 @@ async function tokenRequest(body) {
 }
 async function getToken() {
   const t = storedToken(); if (!t) return null
+  if (!hasRequiredScopes(t)) {
+    // Token from before the library/follow scopes were added: Spotify 403s
+    // those sections until the user reconnects and grants the new scopes.
+    localStorage.removeItem('statify_token')
+    sessionStorage.setItem('statify_needs_reconnect', '1')
+    return null
+  }
   if (Date.now() < t.expires - 30000) return t.access
   if (t.refresh) { try { return await tokenRequest({ grant_type: 'refresh_token', refresh_token: t.refresh }) } catch { /* re-login */ } }
   localStorage.removeItem('statify_token'); return null
@@ -88,7 +111,11 @@ async function api(path) {
   const res = await fetch(`https://api.spotify.com/v1/${path}`, { headers: { Authorization: `Bearer ${token}` } })
   if (res.status === 204) return null
   if (res.status === 401) { localStorage.removeItem('statify_token'); throw new Error('SESSION_EXPIRED') }
-  if (!res.ok) throw new Error(`Spotify returned ${res.status} for this section.`)
+  if (!res.ok) {
+    const err = new Error(`Spotify returned ${res.status}.`)
+    err.status = res.status; err.path = path
+    throw err
+  }
   return res.json()
 }
 async function topItems(kind, timeRange) {
@@ -101,11 +128,34 @@ function genreCounts(artists) {
   artists.forEach((a) => (a.genres || []).forEach((g) => counts.set(g, (counts.get(g) || 0) + 1)))
   return [...counts.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count)
 }
-function handleError(e, targetId) {
+const SECTION_LABELS = {
+  profile: 'Profile', nowPlaying: 'Now playing', numberOne: 'Top track',
+  topTracks: 'Top tracks', topArtists: 'Top artists', topGenres: 'Top genres',
+  recent: 'Recently played', playlists: 'Your playlists', topList: 'Ranked list',
+  recentList: 'Recently played', wrapped: 'Wrapped', artistTop: 'Artist top tracks',
+}
+function errorHtml(e, label) {
+  const name = label || 'This section'
+  if (e.status === 403) {
+    return `<p class="empty">${esc(name)} could not load — Spotify returned 403. This usually means your login is missing a permission Statify now needs. Reconnect once to grant it.</p>
+      <p class="error-actions"><button class="btn reconnect-btn" type="button">Reconnect Spotify</button></p>`
+  }
+  if (e.status === 401) {
+    return `<p class="empty">${esc(name)} could not load — Spotify returned 401 (session no longer valid).</p>
+      <p class="error-actions"><button class="btn reconnect-btn" type="button">Reconnect Spotify</button></p>`
+  }
+  return emptyMsg(`${name} could not load. ${e.message} Try refreshing.`)
+}
+function bindReconnect() {
+  document.querySelectorAll('.reconnect-btn').forEach((btn) =>
+    btn.addEventListener('click', reconnect))
+}
+function handleError(e, targetId, label) {
   if (e.message === 'SESSION_EXPIRED') return renderLanding('Your Spotify session expired. Log in again to see your stats.')
-  const msg = emptyMsg(`Could not load this section. ${e.message} Try refreshing.`)
+  const msg = errorHtml(e, label || SECTION_LABELS[targetId])
   if (targetId) setBody(targetId, msg)
   else setPage(msg)
+  bindReconnect()
 }
 
 /* ---------- layout ---------- */
@@ -216,12 +266,16 @@ async function loadProfile() {
     if (box) box.innerHTML = `
       <div class="stat"><strong>${saved.status === 'fulfilled' ? fmtNum(saved.value?.total) : '—'}</strong><span>Saved tracks</span></div>
       <div class="stat"><strong>${following.status === 'fulfilled' ? fmtNum(following.value?.artists?.total) : '—'}</strong><span>Followed artists</span></div>
-      <div class="stat"><strong>${fmtNum(me.followers?.total)}</strong><span>Followers</span></div>`
+      <div class="stat"><strong>${fmtNum(me.followers?.total)}</strong><span>Followers</span></div>
+      ${[saved, following].some((r) => r.status === 'rejected' && [401, 403].includes(r.reason?.status))
+        ? `<p class="empty">Library counts could not load — Spotify returned 403. Your login is missing a permission Statify now needs.</p>
+           <p class="error-actions"><button class="btn reconnect-btn" type="button">Reconnect Spotify</button></p>` : ''}`
+    bindReconnect()
   } catch (e) { handleError(e, 'profile') }
 }
 async function loadCurrentlyPlaying() {
   try {
-    const data = await api('me/player/currently-playing')
+    const data = await api('me/player/currently-playing?market=from_token')
     if (!data?.item) return setBody('nowPlaying', emptyMsg('Nothing playing right now. Press play on Spotify and refresh.'))
     const t = data.item; const cover = img(t.album?.images, true)
     setBody('nowPlaying', `<a class="now" href="#/track/${esc(t.id)}">
@@ -328,7 +382,7 @@ async function runSearch(query) {
   if (!query.trim()) { box.innerHTML = emptyMsg('Type a song, artist or playlist name to search Spotify.'); return }
   box.innerHTML = '<p class="empty">Searching…</p>'
   try {
-    const data = await api(`search?q=${encodeURIComponent(query)}&type=track,artist,playlist&limit=20`)
+    const data = await api(`search?q=${encodeURIComponent(query)}&type=track,artist,playlist&limit=20&market=from_token`)
     const tracks = data?.tracks?.items || []
     const artists = data?.artists?.items || []
     const playlists = (data?.playlists?.items || []).filter(Boolean)
@@ -341,7 +395,7 @@ async function runSearch(query) {
       ${playlists.length ? `<section class="card"><h2>Playlists</h2><ul class="rows">${playlists.map(playlistRow).join('')}</ul></section>` : ''}`
   } catch (e) {
     if (e.message === 'SESSION_EXPIRED') return handleError(e)
-    box.innerHTML = emptyMsg(`Search failed. ${e.message} Try again.`)
+    box.innerHTML = errorHtml(e, 'Search'); bindReconnect()
   }
 }
 function renderSearch() {
@@ -366,7 +420,7 @@ function detailHero(image, eyebrow, title, sub, spotifyUrl, round = false) {
 async function renderTrack(id) {
   shell('<p class="empty center">Loading track…</p>', true)
   try {
-    const t = await api(`tracks/${encodeURIComponent(id)}`)
+    const t = await api(`tracks/${encodeURIComponent(id)}?market=from_token`)
     setPage(`
       ${detailHero(img(t.album?.images, true), 'Track', t.name,
         `${(t.artists || []).map((a) => `<a class="inline-link" href="#/artist/${esc(a.id)}">${esc(a.name)}</a>`).join(', ')}`,
@@ -388,7 +442,7 @@ async function renderTrack(id) {
           ${emptyMsg('Spotify no longer shares audio-feature data (energy, danceability, tempo) with newer apps, so there is no chart to show here.')}
         </section>
       </div>`)
-  } catch (e) { handleError(e) }
+  } catch (e) { handleError(e, null, 'Track details') }
 }
 async function renderArtist(id) {
   shell('<p class="empty center">Loading artist…</p>', true)
@@ -413,7 +467,7 @@ async function renderArtist(id) {
         ? `<ul class="rows">${tracks.map((t, i) => trackRow(t, i + 1)).join('')}</ul>`
         : emptyMsg('No top tracks returned for this artist.'))
     } catch (e) { handleError(e, 'artistTop') }
-  } catch (e) { handleError(e) }
+  } catch (e) { handleError(e, null, 'Artist details') }
 }
 async function renderPlaylist(id) {
   shell('<p class="empty center">Loading playlist…</p>', true)
@@ -430,7 +484,14 @@ async function renderPlaylist(id) {
           ${(p.tracks?.total ?? 0) > items.length ? `<p class="muted small">Showing the first ${items.length} of ${p.tracks.total} tracks.</p>` : ''}`
           : emptyMsg('This playlist has no tracks Spotify can show here.')}
       </section>`)
-  } catch (e) { handleError(e) }
+  } catch (e) {
+    if (e.status === 403) {
+      setPage(`<section class="card"><h2>Playlist</h2>
+        <p class="empty">Spotify returned 403 for this playlist. Spotify only allows track lists for playlists you own or collaborate on, so playlists made by other people cannot be opened here. Use Search to find its tracks instead.</p>
+        <p class="error-actions"><button class="btn reconnect-btn" type="button">Reconnect Spotify</button></p></section>`)
+      bindReconnect()
+    } else handleError(e, null, 'Playlist details')
+  }
 }
 
 /* ---------- Wrapped ---------- */
@@ -582,7 +643,13 @@ async function shareCard() {
 /* ---------- router & boot ---------- */
 async function renderRoute() {
   const token = await getToken()
-  if (!token) return renderLanding()
+  if (!token) {
+    if (sessionStorage.getItem('statify_needs_reconnect')) {
+      sessionStorage.removeItem('statify_needs_reconnect')
+      return renderLanding('Statify needs one extra Spotify permission for library counts. Log in again to grant it — this fixes sections that returned 403.')
+    }
+    return renderLanding()
+  }
   const r = route()
   if (r === '/' || r === '') return renderHome()
   if (r === '/top') return renderTop()
