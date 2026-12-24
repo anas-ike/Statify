@@ -1,4 +1,1 @@
-import { useCurrentUser } from './useCurrentUser.js'
-import { useTimeRange } from './useTimeRange.js'
-
-export { useCurrentUser, useTimeRange }
+Removed in the Statify clean rewrite. This file is intentionally empty and contains no code.

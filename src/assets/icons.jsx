@@ -1,5 +1,1 @@
-import logo from '../assets/statify.svg'
-
-export function Logo({ classNames }) {
-    return <img src={logo} alt='Logo' className={classNames} />
-}
+Removed in the Statify clean rewrite. This file is intentionally empty and contains no code.

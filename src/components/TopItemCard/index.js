@@ -1,4 +1,1 @@
-import { Background } from './Background.jsx'
-import { TopItemCard } from './TopItemCard.jsx'
-
-export { Background, TopItemCard }
+Removed in the Statify clean rewrite. This file is intentionally empty and contains no code.

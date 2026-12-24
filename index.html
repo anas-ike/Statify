@@ -1,45 +1,28 @@
 <!doctype html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Get your stats on the music you play most on Spotify, including your top artists, songs, and genres.">
-  <meta name="keywords" content="Statify, Spotify, Stats, Top, Wrapped, Artists, Tracks, Music, Albums" />
-  <meta name="theme-color" content="#00f07e" />
-  <meta name="language" content="en" />
-  <meta name="robots" content="index, follow" />
-
-  <meta property="twitter:image" content="https://statify-xi.vercel.app/favicon.svg">
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:title" content="Statify">
-  <meta property="twitter:description" content="Here you can see your spotify stats like your top artists and tracks.">
-
-  <meta property="og:site_name" content="Those who wish to sing always find a song ♪" />
-  <meta property="og:title" content="Statify" />
-  <meta property="og:description" content="Here you can see your spotify stats like your top artists and tracks." />
-  <meta property="og:image" content="https://statify-xi.vercel.app/favicon.svg" />
-  <meta property="og:image:alt" content="Preview of the Statify website" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://statify-xi.vercel.app/" />
-  <title>Statify | Your Spotify Stats</title>
-  <script>
-    // Restore the path saved by public/404.html (GitHub Pages SPA fallback)
-    (function (l) {
-      if (l.search[1] === '/') {
-        var decoded = l.search.slice(1).split('&').map(function (s) {
-          return s.replace(/~and~/g, '&');
-        }).join('?');
-        window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
-      }
-    }(window.location));
-  </script>
-</head>
-
-<body class="dark text-foreground bg-chinese-black">
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Statify | Your Spotify Stats</title>
+    <meta name="description" content="Statify — your top tracks, top artists, top genres and a Wrapped-style summary, any time of year." />
+    <link rel="canonical" href="https://statify.lightsout.in/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Statify" />
+    <meta property="og:title" content="Statify | Your Spotify Stats" />
+    <meta property="og:description" content="Your top tracks, top artists, top genres and a Wrapped-style summary, any time of year." />
+    <meta property="og:url" content="https://statify.lightsout.in/" />
+    <meta property="og:image" content="https://statify.lightsout.in/og-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Statify | Your Spotify Stats" />
+    <meta name="twitter:description" content="Your top tracks, top artists, top genres and a Wrapped-style summary, any time of year." />
+    <meta name="twitter:image" content="https://statify.lightsout.in/og-preview.jpg" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

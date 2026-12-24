@@ -1,18 +1,1 @@
-import { createContext, useState } from 'react'
-
-export const TimeRangeContext = createContext()
-
-export function TimeRangeProvider({ children }) {
-    const [timeRange, setTimeRange] = useState('long_term')
-    
-    return (
-        <TimeRangeContext.Provider
-            value={{
-                timeRange,
-                setTimeRange,
-            }}
-        >
-            {children}
-        </TimeRangeContext.Provider>
-    )
-}    
+Removed in the Statify clean rewrite. This file is intentionally empty and contains no code.

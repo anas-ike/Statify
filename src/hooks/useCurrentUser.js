@@ -1,11 +1,1 @@
-import { useContext } from 'react';
-import { CurrentUserContext } from '../context/currentUser';
-
-export function useCurrentUser() {
-    const { currentUser, setCurrentUser } = useContext(CurrentUserContext);
-
-    return {
-        currentUser,
-        setCurrentUser
-    };
-}
+Removed in the Statify clean rewrite. This file is intentionally empty and contains no code.

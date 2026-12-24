@@ -1,5 +1,1 @@
-import { Landing } from './Landing.jsx'
-import { Advantages } from './Advantages.jsx'
-import { Footer } from './Footer.jsx'
-
-export { Landing, Advantages, Footer }
+Removed in the Statify clean rewrite. This file is intentionally empty and contains no code.

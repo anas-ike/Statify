@@ -1,45 +1,44 @@
 # Statify
 
-Explore your Spotify stats and uncover your music insights.
-
-**Live:** https://statify-xi.vercel.app/
+Your Spotify stats and a Wrapped-style summary, any time of year.
+Live at [statify.lightsout.in](https://statify.lightsout.in/).
 
 ## Features
 
-- Top artists, tracks, recently played and currently playing
-- Stats for the last 4 weeks, last 6 months and all time
-- Browse your playlists and export similar tracks as a new playlist
-- Track details with audio features and related tracks
-- Artist genres, popularity, top tracks and similar artists
+- Log in with Spotify (PKCE — no client secret in the browser)
+- Profile, followers, saved tracks and followed artists counts
+- Now playing and recently played
+- Top tracks, top artists and top genres
+- Your playlists
+- Wrapped for 4 weeks, 6 months or all time:
+  - #1 track and #1 artist
+  - Listening personality
+  - Average popularity, explicit ratio and track length
+  - Genre and decade breakdowns
+  - Downloadable / shareable Wrapped card (PNG)
 
-## Setup
+Every section handles empty or unavailable Spotify data with a clear
+message instead of a blank page.
 
-1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Add this exact Redirect URI to the app:
-
-   ```
-   https://statify-xi.vercel.app/
-   ```
-
-   If you also deploy to GitHub Pages, add `https://anas-ike.github.io/Statify/` too.
-
-   For local development also add `http://localhost:5173/`.
-3. The Client ID is set in `.env.production`. It is public in a browser
-   app — never add the Client Secret.
-4. Push to `main`. Vercel builds the site and deploys it to production.
-
-## Local development
+## Run locally
 
 ```bash
-yarn install
-cp .env.example .env   # then fill in VITE_SPOTIFY_CLIENT_ID
-yarn dev
+npm install
+cp .env.example .env   # add your Spotify Client ID
+npm run dev
 ```
 
-## Credit and licence
+Add your redirect URI (for local dev, `http://localhost:5173/`) in the
+Spotify developer dashboard for your app. The redirect URI is derived
+from the current origin, so the same build works on any domain that is
+registered in the dashboard.
 
-Statify is a rebranded fork of [mewstify](https://github.com/lrmn7/mewstify)
-by [lrmn7](https://github.com/lrmn7). The original licence is kept in
-[LICENSE](LICENSE); the package metadata declares `AGPL-3.0-or-later`.
+## Build
 
-Statify is not affiliated with Spotify AB. Data is provided by Spotify AB.
+```bash
+npm run build
+```
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).

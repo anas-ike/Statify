@@ -1,4 +1,1 @@
-import { SearchInput } from './SearchInput.jsx'
-import { ContainerCard } from './ContainerCard.jsx'
-
-export { SearchInput, ContainerCard }
+Removed in the Statify clean rewrite. This file is intentionally empty and contains no code.

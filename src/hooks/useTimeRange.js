@@ -1,11 +1,1 @@
-import { useContext } from 'react';
-import { TimeRangeContext } from '../context/timeRange';
-
-export function useTimeRange() {
-    const { timeRange, setTimeRange } = useContext(TimeRangeContext);
-
-    return {
-        timeRange,
-        setTimeRange,
-    };
-}
+Removed in the Statify clean rewrite. This file is intentionally empty and contains no code.
