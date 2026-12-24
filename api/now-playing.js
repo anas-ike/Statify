@@ -36,10 +36,10 @@ async function coverDataUri(url) {
 }
 
 function card({ title, artist, cover, playing, configured }) {
-  const bars = playing
+  const bars = title !== 'Nothing playing right now'
     ? [0, 1, 2, 3].map(i => `<rect x="${452 + i * 14}" y="86" width="8" height="26" rx="3" fill="#00ff9d"><animate attributeName="height" values="26;10;22;14;26" dur="${0.9 + i * 0.17}s" repeatCount="indefinite"/><animate attributeName="y" values="86;102;90;98;86" dur="${0.9 + i * 0.17}s" repeatCount="indefinite"/></rect>`).join('')
     : '';
-  const label = !configured ? 'NOW PLAYING · SETUP PENDING' : playing ? 'NOW PLAYING ON SPOTIFY' : 'LAST PLAYED ON SPOTIFY';
+  const label = !configured ? 'NOW PLAYING · SETUP PENDING' : 'NOW PLAYING ON SPOTIFY';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="140" viewBox="0 0 540 140" role="img" aria-label="${esc(title)} by ${esc(artist)}">
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050510"/><stop offset="1" stop-color="#0a1428"/></linearGradient></defs>
   <rect width="540" height="140" rx="16" fill="url(#g)" stroke="#00e5ff" stroke-opacity="0.55"/>
