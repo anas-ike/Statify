@@ -6,19 +6,20 @@ Live at [statify.lightsout.in](https://statify.lightsout.in/).
 ## Features
 
 - Log in with Spotify (PKCE — no client secret in the browser)
-- Profile, followers, saved tracks and followed artists counts
-- Now playing and recently played
-- Top tracks, top artists and top genres
-- Your playlists
-- Wrapped for 4 weeks, 6 months or all time:
-  - #1 track and #1 artist
-  - Listening personality
-  - Average popularity, explicit ratio and track length
-  - Genre and decade breakdowns
-  - Downloadable / shareable Wrapped card (PNG)
+- Home: profile, now playing, #1 track, top tracks/artists carousels,
+  top genres, recently played and your playlists
+- Top page: ranked Top 50 tracks or artists for 4 weeks, 6 months or all time
+- Recently page: your last 50 plays with played-at times
+- Wrapped: listening personality, #1 track/artist, top 5s, genres,
+  decades, averages, and a downloadable / shareable Wrapped card (PNG)
+- Search tracks, artists and playlists
+- Track, artist and playlist detail pages, with preview player when
+  Spotify provides one and "Open in Spotify" links
+- Saved tracks, followed artists and followers counts
 
-Every section handles empty or unavailable Spotify data with a clear
-message instead of a blank page.
+Spotify no longer shares audio-feature or related-artist data with newer
+apps, so those sections show a clear note instead of blank space. Every
+section handles empty or unavailable data gracefully.
 
 ## Run locally
 

@@ -1,1 +1,22 @@
-{"author":"Lights.out.#0","description":"Statify — your Spotify stats and Wrapped, any time of year","devDependencies":{"vite":"^6.0.0"},"homepage":"https://statify.lightsout.in/","license":"MIT","name":"statify","private":true,"repository":{"type":"git","url":"git+https://github.com/anas-ike/Statify.git"},"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"3.0.0"}
+{
+  "author": "Lights.out.#0",
+  "description": "Statify \u2014 your Spotify stats and Wrapped, any time of year",
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "homepage": "https://statify.lightsout.in/",
+  "license": "MIT",
+  "name": "statify",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anas-ike/Statify.git"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "version": "3.1.0"
+}
